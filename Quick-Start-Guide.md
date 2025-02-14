@@ -87,3 +87,7 @@ const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
 ```
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
+
+### `clone`
+
+Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
