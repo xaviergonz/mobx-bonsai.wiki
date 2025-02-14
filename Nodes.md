@@ -42,9 +42,9 @@ While declaring actions that affect the observable data tree is easy (see for ex
 In other words, where you would usually have this in "classical" MobX:
 
 ```ts
-import { observable } from 'mobx';
+import { node } from 'mobx-node';
 
-const myName = observable({
+const myName = node({
   firstName: "John",
   lastName: "Doe",
   get fullName() {
