@@ -1,7 +1,5 @@
 This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
 
-## Nodes
-
 ### `node`
 
 **Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
