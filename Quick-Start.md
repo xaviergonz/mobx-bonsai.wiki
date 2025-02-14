@@ -24,7 +24,7 @@
   </a>
 </p>
 
-## Introduction
+# Introduction
 
 A fast lightweight alternative to `mobx-state-tree` that combines the simplicity of plain data with the power of MobX reactivity. Unlike `mobx-state-tree`, tree nodes in `mobx-node` are always plain data objects with no embedded methods, getters, or setters. Instead, all interactions are managed via external functions—getters and MobX actions like embracing a more functional approach, thus improving performance and memory usage. Your application state remains a simple, observable plain object. Instead of modifying the nodes directly with object methods, you work with pure functions that inspect or update the state, ensuring clarity and reproducibility.
 
@@ -36,7 +36,7 @@ By using `mobx-node`, you get:
 - **MobX Integration:** Since `mobx-node` uses MobX behind the scenes, it integrates seamlessly with [`mobx`](https://mobx.js.org) and [`mobx-react`](https://github.com/mobxjs/mobx-react).
 - **Seamless Y.js bindings:** Two-way binding between `Y.js` state trees and `mobx-node` reactive trees included.
 
-### Installation
+## Installation
 
 > `npm install mobx-node`
 
@@ -46,7 +46,7 @@ By using `mobx-node`, you get:
 
 This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
 
-## Nodes
+# Nodes
 
 **Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
 
@@ -122,7 +122,7 @@ const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
 
-### Node limits
+## Node limits
 
 - Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
 - A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
