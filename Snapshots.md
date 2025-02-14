@@ -57,7 +57,7 @@ const firstTodoSnapshot = getSnapshot(todoAppState.todoList[0]);
 
 This produces an immutable copy of the todo item.
 
-###`onSnapshot`
+## `onSnapshot`
 
 Since that is a very common pattern, `mobx-node` offers an `onSnapshot` function that will call a listener with the new snapshot and the previous snapshot every time it changes.
 
