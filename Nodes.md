@@ -77,9 +77,11 @@ Volatile state is state that lives on the node instance as long as it lives, but
 ```ts
 import { volatileProp } from 'mobx-node';
 
-const imageBox = node<Box>({...})
+const imageElement = node<ImageElement>({
+  ... // data that can be serialized and/or snapshotted
+})
 
-const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
+const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => false);
 ```
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
