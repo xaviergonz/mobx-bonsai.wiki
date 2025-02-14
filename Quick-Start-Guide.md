@@ -24,6 +24,10 @@ interface TodoAppState {
 const todoAppState = node<TodoAppState>({ todoList: [] });
 ```
 
+Note that:
+- Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
+- A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
+
 **Nodes compose a tree.**
 Add child nodes to parent nodes to build your state tree. Any plain structure (object/array) that gets added to an existing node is automatically transformed into a node as well, and you can use MobX actions to set them:
 ```ts
@@ -83,8 +87,3 @@ const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
 ```
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
-
-### Node limits
-
-- Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
-- A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
