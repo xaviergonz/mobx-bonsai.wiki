@@ -56,7 +56,7 @@ will also result in a new todo getting added to `todoAppState.todoList` after th
 
 And of course, since this is a `mobx-node` enhanced MobX observable in the end, you can use reaction, autorun, when, computed, getParent, getSnapshot...
 
-### What if I don't have an intial Y.js state yet?
+**What if I don't have an intial Y.js state yet?**
 
 You can create one like this:
 
