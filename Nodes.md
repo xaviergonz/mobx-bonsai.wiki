@@ -1,6 +1,6 @@
 This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
 
-### `node`
+# `node`
 
 **Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
 
@@ -34,7 +34,7 @@ const addTodo = action((todoAppState: TodoAppState, todo: Todo) => {
 })
 ```
 
-### `computedProp`
+# `computedProp`
 
 **Use `computedProp` to use computed values associated with a node.**
 While declaring actions that affect the observable data tree is easy (see for example `addçtodo` in the example above), using computed values might not seem as straightforward. While in "classical" MobX you'd generate the computed values as a getter for the object, that's not a possibility here (since nodes should only contain data). In order to overcome this limitation this library offers a function called `computedProp`, which allows you to declare functional getters, this is, getters that take the object as argument.
@@ -69,7 +69,7 @@ const getFullName = computedProp((name: Name) => {
 const fullName = getFullName(myName)
 ```
 
-### `volatileProp`
+# `volatileProp`
 
 **Use `volatileProp` to associate volatile state to nodes.**
 Volatile state is state that lives on the node instance as long as it lives, but it is not represented on its snapshots. For example, you might use to represent UI state that should not be persisted anywhere:
@@ -84,6 +84,6 @@ const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
 
-### `clone`
+# `clone`
 
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
