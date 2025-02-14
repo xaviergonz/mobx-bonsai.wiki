@@ -1,0 +1,84 @@
+# Quick Start Guide
+
+This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
+
+## Nodes
+
+**Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
+
+```ts
+import { node } from 'mobx-node';
+  
+interface Todo {
+  done: boolean
+  text: string
+}
+
+interface TodoAppState {
+  todoList: Todo[]
+}
+
+// Create a new node with initial data
+const todoAppState = node<TodoAppState>({ todoList: [] });
+```
+
+**Nodes compose a tree.**
+Add child nodes to parent nodes to build your state tree. Any plain structure (object/array) that gets added to an existing node is automatically transformed into a node as well, and you can use MobX actions to set them:
+```ts
+import { action } from 'mobx';
+
+const addTodo = action((todoAppState: TodoAppState, todo: Todo) => {
+  todoAppState.push(todo)
+})
+```
+
+**Use `computedProp` to use computed values associated with a node.**
+While declaring actions that affect the observable data tree is easy (see for example `addçtodo` in the example above), using computed values might not seem as straightforward. While in "classical" MobX you'd generate the computed values as a getter for the object, that's not a possibility here (since nodes should only contain data). In order to overcome this limitation this library offers a function called `computedProp`, which allows you to declare functional getters, this is, getters that take the object as argument.
+
+In other words, where you would usually have this in "classical" MobX:
+
+```ts
+import { observable } from 'mobx';
+
+const myName = observable({
+  firstName: "John",
+  lastName: "Doe",
+  get fullName() {
+    return `${this.firstName} ${this.lastName}`
+  }
+})
+
+const fullName = myName.fullName
+```
+
+you can now use this for the observable objects:
+
+```ts
+import { computedProp } from 'mobx-node';
+
+type Name = { firstName: string, lastName: string }
+
+const getFullName = computedProp((name: Name) => {
+  return `${name.firstName} ${name.lastName}`
+})
+
+const fullName = getFullName(myName)
+```
+
+**Use `volatileProp` to associate volatile state to nodes.**
+Volatile state is state that lives on the node instance as long as it lives, but it is not represented on its snapshots. For example, you might use to represent UI state that should not be persisted anywhere:
+
+```ts
+import { volatileProp } from 'mobx-node';
+
+const imageBox = node<Box>({...})
+
+const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
+```
+
+Snapshots of imageBox in this case will include all its data, but not UI selection state.
+
+### Node limits
+
+- Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
+- A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
