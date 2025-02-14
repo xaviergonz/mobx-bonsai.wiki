@@ -46,7 +46,7 @@ By using `mobx-node`, you get:
 
 This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
 
-# Nodes
+## Nodes
 
 **Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
 
@@ -122,7 +122,7 @@ const [isSelected, setIsSelected] = volatileProp<Box, boolean>(() => false);
 
 Snapshots of imageBox in this case will include all its data, but not UI selection state.
 
-## Node limits
+### Node limits
 
 - Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
 - A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
