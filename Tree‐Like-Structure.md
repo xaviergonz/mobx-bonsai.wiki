@@ -54,7 +54,7 @@ getParent<T extends MobxNode>(value: MobxNode): T | undefined
 
 Returns the parent object of the target object, or `undefined` if there's no parent.
 
-### `getParentToChildPath`
+## `getParentToChildPath`
 
 ```ts
 getParentToChildPath(fromParent: MobxNode, toChild: MobxNode): Path | undefined
@@ -63,7 +63,7 @@ getParentToChildPath(fromParent: MobxNode, toChild: MobxNode): Path | undefined
 Gets the path to get from a parent to a given child.
 Returns an empty array if the child is actually the given parent or `undefined` if the child is not a child of the parent.
 
-### `getRootPath`
+## `getRootPath`
 
 ```ts
 getRootPath<T extends MobxNode>(value: MobxNode): RootPath<T>
@@ -71,7 +71,7 @@ getRootPath<T extends MobxNode>(value: MobxNode): RootPath<T>
 
 Returns the root of the target, the path from the root to get to the target and the list of objects from root (included) until target (included).
 
-### `getRoot`
+## `getRoot`
 
 ```ts
 getRoot<T extends MobxNode>(value: MobxNode): T
@@ -79,7 +79,7 @@ getRoot<T extends MobxNode>(value: MobxNode): T
 
 Returns the root of the target object, or itself if the target is a root.
 
-### `isRoot`
+## `isRoot`
 
 ```ts
 isRoot(value: MobxNode): boolean
@@ -87,7 +87,7 @@ isRoot(value: MobxNode): boolean
 
 Returns `true` if a given object is a root object.
 
-### `isChildOfParent`
+## `isChildOfParent`
 
 ```ts
 isChildOfParent(child: MobxNode, parent: MobxNode): boolean
@@ -95,7 +95,7 @@ isChildOfParent(child: MobxNode, parent: MobxNode): boolean
 
 Returns `true` if the target is a "child" of the tree of the given "parent" object.
 
-### `isParentOfChild`
+## `isParentOfChild`
 
 ```ts
 isParentOfChild(parent: MobxNode, child: MobxNode): boolean
@@ -103,7 +103,7 @@ isParentOfChild(parent: MobxNode, child: MobxNode): boolean
 
 Returns `true` if the target is a "parent" that has in its tree the given "child" object.
 
-### `resolvePath`
+## `resolvePath`
 
 ```ts
 resolvePath<T extends MobxNode>(pathRootObject: MobxNode, path: Path): { resolved: true; value: T } | { resolved: false }
@@ -111,7 +111,7 @@ resolvePath<T extends MobxNode>(pathRootObject: MobxNode, path: Path): { resolve
 
 Resolves a path from an object, returning an object with `{ resolved: true, value: T }` or `{ resolved: false }`.
 
-### `findParent`
+## `findParent`
 
 ```ts
 findParent<T extends MobxNode>(child: MobxNode, predicate: (parent: MobxNode) => boolean, maxDepth = 0): T | undefined
@@ -122,7 +122,7 @@ If the predicate is matched it will return the found node.
 If none is found it will return `undefined`.
 A max depth of 0 is infinite, but another one can be given.
 
-### `findParentPath`
+## `findParentPath`
 
 ```ts
 findParentPath<T extends MobxNode>(child: MobxNode, predicate: (parent: MobxNode) => boolean, maxDepth = 0): FoundParentPath<T> | undefined
@@ -133,7 +133,7 @@ If the predicate is matched it will return the found node and the path from the 
 If none is found it will return `undefined`.
 A max depth of 0 is infinite, but another one can be given.
 
-### `findChildren`
+## `findChildren`
 
 ```ts
 findChildren<T extends MobxNode>(root: MobxNode, predicate: (node: MobxNode) => boolean, options?: { deep?: boolean }): ReadonlySet<T>
@@ -143,7 +143,7 @@ Iterates through all children and collects them in a set if the given predicate 
 
 Pass the options object with the `deep` option (defaults to `false`) set to `true` to get the children deeply or `false` to get them shallowly.
 
-### `getChildrenObjects`
+## `getChildrenObjects`
 
 ```ts
 getChildrenObjects(node: MobxNode, options?: { deep?: boolean }): ReadonlySet<object>
@@ -153,7 +153,7 @@ Returns a set with all the children objects (this is, excluding primitives) of a
 
 Pass the options object with the `deep` option (defaults to `false`) set to `true` to get the children deeply or `false` to get them shallowly.
 
-### `walkTree`
+## `walkTree`
 
 ```ts
 walkTree<T = void>(target: object, predicate: (node: MobxNode) => T | undefined, mode: WalkTreeMode): T | undefined
@@ -167,9 +167,9 @@ The mode can be one of:
 - `WalkTreeMode.ParentFirst` - The walk will be done parent (roots) first, then children.
 - `WalkTreeMode.ChildrenFirst` - The walk will be done children (leaves) first, then parents.
 
-## Utility methods
+# Utility methods
 
-### `onChildAttachedTo`
+## `onChildAttachedTo`
 
 ```ts
 onChildAttachedTo(target: () => MobxNode, fn: (child: MobxNode) => (() => void) | void, options?: { deep?: boolean, fireForCurrentChildren?: boolean }): (runDetachDisposers: boolean) => void
@@ -185,7 +185,7 @@ The optional `options` parameter accepts an object with the following options:
 
 Returns a disposer, which has a boolean parameter which should be `true` if pending detachment callbacks should be run, or `false` otherwise.
 
-### `deepEquals`
+## `deepEquals`
 
 ```ts
 deepEquals(a: any, b: any): boolean
