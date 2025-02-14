@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
 
 ## Nodes
