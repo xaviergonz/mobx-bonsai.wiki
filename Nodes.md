@@ -1,11 +1,11 @@
-This guide introduces the basics of using mobx-node to create observable nodes that form a tree structure.
+This guide introduces the basics of using `mobx-bonsai` to create observable nodes that form a tree structure.
 
 # `node`
 
 **Nodes are plain observable objects/arrays** that have been enhanced to support tree-traversal, snapshots and other super-powers. To create a node:
 
 ```ts
-import { node } from 'mobx-node';
+import { node } from 'mobx-bonsai';
   
 interface Todo {
   done: boolean
@@ -58,7 +58,7 @@ const fullName = myName.fullName
 you can now use this for the observable objects:
 
 ```ts
-import { computedProp } from 'mobx-node';
+import { computedProp } from 'mobx-bonsai';
 
 type Name = { firstName: string, lastName: string }
 
@@ -75,7 +75,7 @@ const fullName = getFullName(myName)
 Volatile state is state that lives on the node instance as long as it lives, but it is not represented on its snapshots. For example, you might use to represent UI state that should not be persisted anywhere:
 
 ```ts
-import { volatileProp } from 'mobx-node';
+import { volatileProp } from 'mobx-bonsai';
 
 const imageElement = node<ImageElement>({
   ... // data that can be serialized and/or snapshotted
