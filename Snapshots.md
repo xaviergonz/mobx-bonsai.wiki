@@ -59,7 +59,7 @@ This produces an immutable copy of the todo item.
 
 ## `onSnapshot`
 
-Since that is a very common pattern, `mobx-node` offers an `onSnapshot` function that will call a listener with the new snapshot and the previous snapshot every time it changes.
+Since that is a very common pattern, `mobx-bonsai` offers an `onSnapshot` function that will call a listener with the new snapshot and the previous snapshot every time it changes.
 
 ```ts
 const disposer = onSnapshot(todo, (newSnapshot, previousSnapshot) => {
