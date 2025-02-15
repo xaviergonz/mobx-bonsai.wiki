@@ -12,22 +12,24 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 | Runtime type validation                   | No (4)          | Yes +              | Yes                |
 | No metadata inside snapshots (4)          | Yes +           | Yes +              | Yes                |
 | Redux compatibility layer                 | Not yet         | Yes                | Yes                |
-| Y.js binding                              | Yes             | No                 | Yes                |
+| Map/Set support                           | No (5)          | Yes                | Yes                |
 | Patch generation                          | No              | Yes                | Yes                |
 | Action serialization / replaying          | No              | Yes                | Yes                |
 | Action middleware support                 | No              | Yes                | Yes +              |
 | - Atomic/Transaction middleware           | No              | Yes                | Yes                |
-| - Undo manager middleware                 | No (5)          | Yes                | Yes                |
+| - Undo manager middleware                 | No (6)          | Yes                | Yes                |
 | Flow action support                       | No              | Yes                | Yes                |
 | References                                | No              | Yes                | Yes                |
 | Frozen data                               | No              | Yes                | Yes                |
+| Y.js binding                              | Yes             | No                 | Yes                |
 
 1. Support for self references / cross references / no need for late types, no need for casting,
    etc. It just uses Typescript to define your models.
 2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-node`.
 3. Although nodes don't have an init phase (they are just data) you can still detect when they attach/detach from a tree or a parent.
 4. You may still use a library like `zod` to do the type validation and infer the Typescript type though.
-5. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
+5. Objects/arrays can be used to emulate Map/Sets though.
+6. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
 
 ## TypeScript improvements
 
