@@ -111,7 +111,7 @@ Likewise, you might want to call `getRoot` to access the root model, but it migh
 
 `mobx-bonsai` solves this by offering a `onChildAttachedTo` method that you can call for example in your root node to know when a node comes/exits the root store thus ensuring that at that point `getRoot` will return the expected value and makes it a perfect place to set up effects.
 
-On the other hand, an `onInit` kind of function is not available, so, if you need a initialization/constructor function you may do it in a functional way:
+For initialization you may either use `onNodeInit` to register what should happen when a node is manually or auto-created (for example useful for migrations) or if you need a initialization/constructor function you may do it in a functional way:
 
 ```ts
 const createTodo = (todo: Partial<Todo>): Todo {
