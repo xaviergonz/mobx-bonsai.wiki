@@ -1,6 +1,6 @@
 # Overview
 
-`mobx-node`'s structure is based on a tree-like structure, where each node can be one of:
+`mobx-bonsai`'s structure is based on a tree-like structure, where each node can be one of:
 
 - An (observable) plain object.
 - An (observable) array.
