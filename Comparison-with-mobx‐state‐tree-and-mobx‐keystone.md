@@ -31,13 +31,13 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 5. Objects/arrays can be used to emulate Map/Sets though.
 6. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
 
-## TypeScript improvements
+# TypeScript improvements
 
 `mobx-state-tree` has some limitations when it comes to TypeScript typings, which are not problems at all with `mobx-node` since it just uses plain Typescript types.
 
 Also, self-recursive or cross-referenced models are impossible (or at least very hard) to properly type in `mobx-state-tree`, but, again, they are no problem with `mobx-node`.
 
-### Simpler instance / snapshot type usage
+## Simpler instance / snapshot type usage
 
 Another area of improvement is the simplification of the usage of snapshot vs. instance types. In `mobx-state-tree` it is possible to assign snapshots to properties, as well as actual instances, but the actual type of properties are instances, which leads to confusing casts and constructs such as:
 
@@ -74,7 +74,7 @@ const RootStore = types
 
 In `mobx-node`, since "models" are always just data structures, you just don't have that problem - there's always only one type for all operations, and snapshots are exactly the same type as the node.
 
-### Less confusion between this/self usages - use of standard computed decorators
+## Less confusion between this/self usages - use of standard computed decorators
 
 Usually in `mobx-state-tree` code from a previous "chunk" (actions, views) has to be accessed using `self`, while code in the same "chunk" has to be accessed using `this` to get proper typings:
 
@@ -101,7 +101,7 @@ const Todo = types
 
 In `mobx-node`, since it uses functions for actions/getters/computed/volatiles etc the problem does not apply (no this/self anywhere).
 
-## Simplified model life-cycle
+# Simplified model life-cycle
 
 `mobx-state-tree` has a couple of life-cycle hooks (`afterCreate`, `afterAttach`, `beforeDetach`, `beforeCreate`) that might or might not trigger when you think they should due to the lazy initialization of nodes.
 
@@ -117,4 +117,40 @@ On the other hand, an `onInit` kind of function is not available, so, if you nee
 const createTodo = (todo: Partial<Todo>): Todo {
   return node({ done: false, text: "", ...todo });
 }
+```
+
+# Speed comparison
+
+Here's a benchmark between `mobx-node` and `mobx-state-tree` with type checking disabled.
+
+```
+empty creation (non type checked props)
+mobx-node x 34,376 ops/sec ±0.68% (93 runs sampled)
+mobx-state-tree x 10,499 ops/sec ±0.37% (98 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 3.27x
+
+empty creation + access all simple props (non type checked props)
+mobx-node x 32,647 ops/sec ±0.69% (94 runs sampled)
+mobx-state-tree x 5,497 ops/sec ±0.40% (97 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 5.94x
+
+already created, access all simple props (non type checked props)
+mobx-node x 729,410 ops/sec ±0.18% (98 runs sampled)
+mobx-state-tree x 588,746 ops/sec ±0.19% (97 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 1.24x
+
+snapshot creation (non type checked props)
+mobx-node x 33,896 ops/sec ±0.66% (96 runs sampled)
+mobx-state-tree x 10,919 ops/sec ±0.36% (94 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 3.10x
+
+already created, change all simple props (non type checked props)
+mobx-node x 90,406 ops/sec ±7.39% (94 runs sampled)
+mobx-state-tree x 9,962 ops/sec ±0.21% (97 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 9.08x
+
+already created, change one simple props + getSnapshot (non type checked props)
+mobx-node x 257,759 ops/sec ±0.27% (97 runs sampled)
+mobx-state-tree x 94,567 ops/sec ±0.37% (94 runs sampled)
+Fastest between mobx-node and mobx-state-tree is mobx-node by 2.73x
 ```
