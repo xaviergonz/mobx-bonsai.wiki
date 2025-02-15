@@ -8,7 +8,7 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 | Immutable snapshot generation             | 🟢              | 🟢                  | 🟢                 |
 | TypeScript support                        | 🟢 + + + (1)    | 🟢                  | 🟢 + +             |
 | Simplified instance / snapshot type usage | 🟢 + (2)        | 🔴                  | 🟢                 |
-| Model life-cycle support                  | 🟢 (3)          | 🟢 +                | 🟢 + +             |
+| Model life-cycle support                  | 🟢 (3)          | 🟢                  | 🟢 +               |
 | Runtime type validation                   | 🔴 (4)          | 🟢 +                | 🟢                 |
 | No metadata inside snapshots (4)          | 🟢 +            | 🟢 +                | 🟢                 |
 | Map/Set support                           | 🔴 (5)          | 🟢                  | 🟢                 |
@@ -26,7 +26,7 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 1. Support for self references / cross references / no need for late types, no need for casting,
    etc. It just uses Typescript to define your models.
 2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-bonsai`.
-3. Although nodes don't have an init phase (they are just data) you can still detect when they attach/detach from a tree or a parent.
+3. It is possible to attach an init event using `onNodeInit` and it is possible to detect when they attach/detach from a tree or a parent using `onChildAttachedTo`.
 4. You may still use a library like `zod` to do the type validation and infer the Typescript type though.
 5. Objects/arrays can be used to emulate Map/Sets though.
 6. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
