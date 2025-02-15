@@ -1,4 +1,4 @@
-`mobx-node` includes a binding with Y.js that creates a node that stays in sync with a Y.js state in both directions.
+`mobx-bonsai` includes a binding with Y.js that creates a node that stays in sync with a Y.js state in both directions.
 
 For example, if you already have a Y.js state representing:
 
@@ -19,7 +19,7 @@ and that it is already prepopulated with some todos in a Y.js doc map named "tod
 const {
   mobxNode: todoAppState,
   dispose
-} = bindYjsToMobxNode<TodoAppState>({
+} = bindYjsToNode<TodoAppState>({
   yjsDoc,
   yjsObject: yjsDoc.getMap("todoAppState"),
 })
@@ -54,7 +54,7 @@ yjsDoc.transact(() => {
 
 will also result in a new todo getting added to `todoAppState.todoList` after the transaction is finished.
 
-And of course, since this is a `mobx-node` enhanced MobX observable in the end, you can use reaction, autorun, when, computed, getParent, getSnapshot...
+And of course, since this is a `mobx-bonsai` enhanced MobX observable in the end, you can use reaction, autorun, when, computed, getParent, getSnapshot...
 
 **What if I don't have an intial Y.js state yet?**
 
