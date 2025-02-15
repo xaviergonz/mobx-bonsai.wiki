@@ -69,6 +69,8 @@ const getFullName = computedProp((name: Name) => {
 const fullName = getFullName(myName)
 ```
 
+Note: When a computed prop getter is used over a plain object/array it will just run. That way you can know you will get a result no matter if you run it over a node or not.
+
 # `volatileProp`
 
 **Use `volatileProp` to associate volatile state to nodes.**
