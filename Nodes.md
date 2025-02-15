@@ -91,3 +91,31 @@ Snapshots of imageBox in this case will include all its data, but not UI selecti
 # `clone`
 
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
+
+# `onNodeInit`
+
+The `onNodeInit` function allows you to register initialization callbacks for nodes based on specific criteria. These callbacks are executed when a node is initialized – typically, during the creation of a node using the `node()` or when a child is assigned to an existing node. This gives you the opportunity to modify or enhance nodes as soon as they become part of the observable tree.
+
+Callbacks can be registered using:
+
+- **Property and Value:** e.g., `["$type", "user"]`. Whenever the object has a property `"$type"` set to the value `"user"` the init callback will be executed.
+- **Shorthand string:** e.g., `"user"` (which is a shorthand for `["$type", "user"]`)
+- **Predicate Function:** a function that tests if a node should be selected for initialization. Note that this one is slower than the other two, since the other two internally use a map to select if a node should be initialized with the given callback or not.
+
+Below is an example of how to use `onNodeInit`:
+
+```typescript
+import { node, onNodeInit } from 'mobx-bonsai'
+
+// Register an initialization callback for nodes with $type "todo"
+onNodeInit(["$type", "todo"], (todo: Todo) => {
+  // todo just got added a done property, let's migrate it
+  if (!('done' in todo)) {
+    todo.done = false
+  }
+})
+
+const todo = node<OldTodo>({ $type: "todo", text: "Buy milk" })
+
+// todo will include a property done set to false
+```
