@@ -1,7 +1,7 @@
 This library is very much like `mobx-state-tree`/`mobx-keystone` and takes lots of ideas from them, so the transition
 should be fairly simple. There are some trade-offs though, as shown in the following chart:
 
-| Feature                                   | `mobx-node`     | `mobx-state-tree`  | `mobx-keystone`    |
+| Feature                                   | `mobx-bonsai`     | `mobx-state-tree`  | `mobx-keystone`    |
 | ----------------------------------------- | --------------- | ------------------ | ------------------ |
 | Fast and low memory usage                 | 🟢              | 🔴                  | 🔴                 |
 | Tree-like structure                       | 🟢              | 🟢                  | 🟢                 |
@@ -25,7 +25,7 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 
 1. Support for self references / cross references / no need for late types, no need for casting,
    etc. It just uses Typescript to define your models.
-2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-node`.
+2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-bonsai`.
 3. Although nodes don't have an init phase (they are just data) you can still detect when they attach/detach from a tree or a parent.
 4. You may still use a library like `zod` to do the type validation and infer the Typescript type though.
 5. Objects/arrays can be used to emulate Map/Sets though.
@@ -33,9 +33,9 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 
 # TypeScript improvements
 
-`mobx-state-tree` has some limitations when it comes to TypeScript typings, which are not problems at all with `mobx-node` since it just uses plain Typescript types.
+`mobx-state-tree` has some limitations when it comes to TypeScript typings, which are not problems at all with `mobx-bonsai` since it just uses plain Typescript types.
 
-Also, self-recursive or cross-referenced models are impossible (or at least very hard) to properly type in `mobx-state-tree`, but, again, they are no problem with `mobx-node`.
+Also, self-recursive or cross-referenced models are impossible (or at least very hard) to properly type in `mobx-state-tree`, but, again, they are no problem with `mobx-bonsai`.
 
 ## Simpler instance / snapshot type usage
 
@@ -72,7 +72,7 @@ const RootStore = types
   }))
 ```
 
-In `mobx-node`, since "models" are always just data structures, you just don't have that problem - there's always only one type for all operations, and snapshots are exactly the same type as the node.
+In `mobx-bonsai`, since "models" are always just data structures, you just don't have that problem - there's always only one type for all operations, and snapshots are exactly the same type as the node.
 
 ## Less confusion between this/self usages - use of standard computed decorators
 
@@ -99,7 +99,7 @@ const Todo = types
   }))
 ```
 
-In `mobx-node`, since it uses functions for actions/getters/computed/volatiles etc the problem does not apply (no this/self anywhere).
+In `mobx-bonsai`, since it uses functions for actions/getters/computed/volatiles etc the problem does not apply (no this/self anywhere).
 
 # Simplified model life-cycle
 
@@ -109,7 +109,7 @@ For example, you might create a submodel with an `afterCreate` hook, but it migh
 Maybe you might want to set up an effect (`reaction` or the like), but you only want that effect to work after it actually becomes part of your application state.
 Likewise, you might want to call `getRoot` to access the root model, but it might actually not give the value you expect until the model is attached to a parent which is eventually (or not) attached to the proper root.
 
-`mobx-node` solves this by offering a `onChildAttachedTo` method that you can call for example in your root node to know when a node comes/exits the root store thus ensuring that at that point `getRoot` will return the expected value and makes it a perfect place to set up effects.
+`mobx-bonsai` solves this by offering a `onChildAttachedTo` method that you can call for example in your root node to know when a node comes/exits the root store thus ensuring that at that point `getRoot` will return the expected value and makes it a perfect place to set up effects.
 
 On the other hand, an `onInit` kind of function is not available, so, if you need a initialization/constructor function you may do it in a functional way:
 
@@ -121,36 +121,36 @@ const createTodo = (todo: Partial<Todo>): Todo {
 
 # Speed comparison
 
-Here's a benchmark between `mobx-node` and `mobx-state-tree` with type checking disabled.
+Here's a benchmark between `mobx-bonsai` and `mobx-state-tree` with type checking disabled.
 
 ```
 empty creation (non type checked props)
-mobx-node x 34,376 ops/sec ±0.68% (93 runs sampled)
+mobx-bonsai x 34,376 ops/sec ±0.68% (93 runs sampled)
 mobx-state-tree x 10,499 ops/sec ±0.37% (98 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 3.27x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 3.27x
 
 empty creation + access all simple props (non type checked props)
-mobx-node x 32,647 ops/sec ±0.69% (94 runs sampled)
+mobx-bonsai x 32,647 ops/sec ±0.69% (94 runs sampled)
 mobx-state-tree x 5,497 ops/sec ±0.40% (97 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 5.94x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 5.94x
 
 already created, access all simple props (non type checked props)
-mobx-node x 729,410 ops/sec ±0.18% (98 runs sampled)
+mobx-bonsai x 729,410 ops/sec ±0.18% (98 runs sampled)
 mobx-state-tree x 588,746 ops/sec ±0.19% (97 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 1.24x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 1.24x
 
 snapshot creation (non type checked props)
-mobx-node x 33,896 ops/sec ±0.66% (96 runs sampled)
+mobx-bonsai x 33,896 ops/sec ±0.66% (96 runs sampled)
 mobx-state-tree x 10,919 ops/sec ±0.36% (94 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 3.10x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 3.10x
 
 already created, change all simple props (non type checked props)
-mobx-node x 90,406 ops/sec ±7.39% (94 runs sampled)
+mobx-bonsai x 90,406 ops/sec ±7.39% (94 runs sampled)
 mobx-state-tree x 9,962 ops/sec ±0.21% (97 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 9.08x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 9.08x
 
 already created, change one simple props + getSnapshot (non type checked props)
-mobx-node x 257,759 ops/sec ±0.27% (97 runs sampled)
+mobx-bonsai x 257,759 ops/sec ±0.27% (97 runs sampled)
 mobx-state-tree x 94,567 ops/sec ±0.37% (94 runs sampled)
-Fastest between mobx-node and mobx-state-tree is mobx-node by 2.73x
+Fastest between mobx-bonsai and mobx-state-tree is mobx-bonsai by 2.73x
 ```
