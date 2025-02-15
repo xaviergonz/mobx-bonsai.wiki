@@ -1,6 +1,6 @@
-`mobx-bonsai` includes a binding with Y.js that creates a node that stays in sync with a Y.js state in both directions.
+`mobx-bonsai` includes a binding with `Y.js` that creates a node that stays in sync with a `Y.js` state in both directions.
 
-For example, if you already have a Y.js state representing:
+For example, if you already have a `Y.js` state representing:
 
 ```ts
 interface Todo {
@@ -13,7 +13,7 @@ interface TodoAppState {
 }
 ```
 
-and that it is already prepopulated with some todos in a Y.js doc map named "todoAppState". All you need to do is:
+and that it is already prepopulated with some todos in a `Y.js` doc map named "todoAppState". All you need to do is:
 
 ```ts
 const {
@@ -39,9 +39,9 @@ const toggleTodoDone = action((todo: Todo) => {
 toggleTodoDone(todoAppState.todoList[0])
 ```
 
-and it will be kept in sync with the Y.js state.
+and it will be kept in sync with the `Y.js` state.
 
-Note that **the sync is two-way**, so if Y.js state gets updated (manually or via a remote state update), the node will get updates as well. All that means that this:
+Note that **the sync is two-way**, so if `Y.js` state gets updated (manually or via a remote state update), the node will get updates as well. All that means that this:
 
 ```ts
 yjsDoc.transact(() => {
@@ -56,7 +56,7 @@ will also result in a new todo getting added to `todoAppState.todoList` after th
 
 And of course, since this is a `mobx-bonsai` enhanced MobX observable in the end, you can use reaction, autorun, when, computed, getParent, getSnapshot...
 
-**What if I don't have an intial Y.js state yet?**
+**What if I don't have an intial `Y.js` state yet?**
 
 You can create one like this:
 
@@ -69,7 +69,7 @@ applyPlainObjectToYMap(
 )
 ```
 
-**Y.js binding limits**:
+**`Y.js` binding limits**:
 
-- Changes in the MobX observable are replicated to Y.js only after the outermost MobX action has completed. Therefore, avoid executing any Y.js transactions until MobX actions finish.
-- Y.js changes are merged into the MobX observable only after all Y.js transactions have concluded. Consequently, do not initiate MobX actions that modify the bound object during an ongoing Y.js transaction.
+- Changes in the MobX observable are replicated to `Y.js` only after the outermost MobX action has completed. Therefore, avoid executing any `Y.js` transactions until MobX actions finish.
+- `Y.js` changes are merged into the MobX observable only after all `Y.js` transactions have concluded. Consequently, do not initiate MobX actions that modify the bound object during an ongoing `Y.js` transaction.
