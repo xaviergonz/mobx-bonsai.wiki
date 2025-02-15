@@ -4,24 +4,24 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 | Feature                                   | `mobx-node`     | `mobx-state-tree`  | `mobx-keystone`    |
 | ----------------------------------------- | --------------- | ------------------ | ------------------ |
 | Fast and low memory usage                 | 🟢              | 🔴                  | 🔴                 |
-| Tree-like structure                       | 🟢              | 🟢                  | 🟢                |
-| Immutable snapshot generation             | 🟢              | 🟢                  | 🟢                |
-| TypeScript support                        | 🟢 + + + (1)    | 🟢                  | 🟢 + +            |
-| Simplified instance / snapshot type usage | 🟢 + (2)        | 🔴                  | 🟢                |
-| Model life-cycle support                  | 🟢 (3)          | 🟢 +                | 🟢 + +            |
-| Runtime type validation                   | 🔴 (4)          | 🟢 +                | 🟢                |
-| No metadata inside snapshots (4)          | 🟢 +            | 🟢 +                | 🟢                |
-| Redux compatibility layer                 | 🟠 Not yet      | 🟢                  | 🟢                |
-| Map/Set support                           | 🔴 (5)          | 🟢                  | 🟢                |
-| Patch generation                          | 🔴              | 🟢                  | 🟢                |
-| Action serialization / replaying          | 🔴              | 🟢                  | 🟢                |
-| Action middleware support                 | 🔴              | 🟢                  | 🟢 +              |
-| - Atomic/Transaction middleware           | 🔴              | 🟢                  | 🟢                |
-| - Undo manager middleware                 | 🔴 (6)          | 🟢                  | 🟢                |
-| Flow action support                       | 🔴              | 🟢                  | 🟢                |
-| References                                | 🔴              | 🟢                  | 🟢                |
-| Frozen data                               | 🔴              | 🟢                  | 🟢                |
-| Y.js binding                              | 🟢              | 🔴                   | 🟢                |
+| Tree-like structure                       | 🟢              | 🟢                  | 🟢                 |
+| Immutable snapshot generation             | 🟢              | 🟢                  | 🟢                 |
+| TypeScript support                        | 🟢 + + + (1)    | 🟢                  | 🟢 + +             |
+| Simplified instance / snapshot type usage | 🟢 + (2)        | 🔴                  | 🟢                 |
+| Model life-cycle support                  | 🟢 (3)          | 🟢 +                | 🟢 + +             |
+| Runtime type validation                   | 🔴 (4)          | 🟢 +                | 🟢                 |
+| No metadata inside snapshots (4)          | 🟢 +            | 🟢 +                | 🟢                 |
+| Map/Set support                           | 🔴 (5)          | 🟢                  | 🟢                 |
+| Patch generation                          | 🔴              | 🟢                  | 🟢                 |
+| Action serialization / replaying          | 🔴              | 🟢                  | 🟢                 |
+| Action middleware support                 | 🔴              | 🟢                  | 🟢 +               |
+| - Atomic/Transaction middleware           | 🔴              | 🟢                  | 🟢                 |
+| - Undo manager middleware                 | 🔴 (6)          | 🟢                  | 🟢                 |
+| Flow action support                       | 🔴              | 🟢                  | 🟢                 |
+| References                                | 🔴              | 🟢                  | 🟢                 |
+| Frozen data                               | 🔴              | 🟢                  | 🟢                 |
+| Redux compatibility layer                 | 🟠 Not yet      | 🟢                  | 🟢                 |
+| Y.js binding                              | 🟢              | 🔴                  | 🟢                 |
 
 1. Support for self references / cross references / no need for late types, no need for casting,
    etc. It just uses Typescript to define your models.
