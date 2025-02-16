@@ -1,3 +1,5 @@
+# Overview
+
 `mobx-bonsai` includes a binding with `Y.js` that creates a node that stays in sync with a `Y.js` state in both directions.
 
 For example, if you already have a `Y.js` state representing:
@@ -75,7 +77,7 @@ applyPlainObjectToYMap(
 - `Y.js` changes are merged into the MobX observable only after all `Y.js` transactions have concluded. Consequently, do not initiate MobX actions that modify the bound object during an ongoing `Y.js` transaction.
 
 
-## `getYjsObjectForNode`
+# `getYjsObjectForNode`
 
 The `getYjsObjectForNode` function returned by the bind function resolves a `Y.js` structure corresponding to a given node within a bound tree. This is useful when you need to map a node back to its `Y.js` counterpart.
 
