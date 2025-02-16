@@ -11,7 +11,7 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 | Model life-cycle support                  | 🟢 (3)          | 🟢                  | 🟢 +               |
 | Runtime type validation                   | 🔴 (4)          | 🟢 +                | 🟢                 |
 | No metadata inside snapshots (4)          | 🟢 +            | 🟢 +                | 🟢                 |
-| Map/Set support                           | 🔴 (5)          | 🟢                  | 🟢                 |
+| Map/Set support                           | 🟢 (5)          | 🟢                  | 🟢                 |
 | Patch generation                          | 🔴              | 🟢                  | 🟢                 |
 | Action serialization / replaying          | 🔴              | 🟢                  | 🟢                 |
 | Action middleware support                 | 🔴              | 🟢                  | 🟢 +               |
@@ -28,7 +28,7 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-bonsai`.
 3. It is possible to attach an init event using `onNodeInit` and it is possible to detect when they attach/detach from a tree or a parent using `onChildAttachedTo`.
 4. You may still use a library like `zod` to do the type validation and infer the Typescript type though.
-5. Objects/arrays can be used to emulate Map/Sets though.
+5. `asMap` and `asSet` wrappers are offered to be able to manipulate objects as if they were maps and arrays as if they were sets.
 6. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
 
 # TypeScript improvements
