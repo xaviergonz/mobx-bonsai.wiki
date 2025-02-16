@@ -73,3 +73,21 @@ applyPlainObjectToYMap(
 
 - Changes in the MobX observable are replicated to `Y.js` only after the outermost MobX action has completed. Therefore, avoid executing any `Y.js` transactions until MobX actions finish.
 - `Y.js` changes are merged into the MobX observable only after all `Y.js` transactions have concluded. Consequently, do not initiate MobX actions that modify the bound object during an ongoing `Y.js` transaction.
+
+
+## `getYjsObjectForNode`
+
+The `getYjsObjectForNode` function returned by the bind function resolves a `Y.js` structure corresponding to a given node within a bound tree. This is useful when you need to map a node back to its `Y.js` counterpart.
+
+If the target node is not part of the bound tree it throws an error.
+
+```typescript
+import * as Y from "yjs"
+import { bindYjsToNode } from "mobx-bonsai"
+
+const { node, getYjsObjectForNode } = bindYjsToNode<TodoAppState>({
+  ...
+});
+
+const firstTodoYjs = getYjsObjectForNode(todoAppState.todoList[0]);
+```
