@@ -122,7 +122,7 @@ const todo = node<OldTodo>({ $type: "todo", text: "Buy milk" })
 
 # `asMap`
 
-The `asMap` function converts a plain object, an observable object or an object node into a Map-like view that can be used to interact with the object as if it were a Map.
+The `asMap` function converts a plain object, an observable object or an object node into a Map<string, value> view that can be used to interact with the object as if it were a Map.
 
 # `asSet`
 
