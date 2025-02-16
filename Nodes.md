@@ -119,3 +119,19 @@ const todo = node<OldTodo>({ $type: "todo", text: "Buy milk" })
 
 // todo will include a property done set to false
 ```
+
+# `asMap`
+
+The `asMap` function converts a plain object, an observable object or an object node into a Map-like view that can be used to interact with the object as if it were a Map.
+
+# `asSet`
+
+The `asSet` function converts a plain array, an observable array or an array node into a Set-like view that can be used to interact with the array as if it were a Set. Note that since the backing store is an array some operations will be slower than with a real set, namely:
+
+| Operation | Set  | asSet (Array) |
+|-----------|------|---------------|
+| add       | O(1) | O(n)          |
+| delete    | O(1) | O(n)          |
+| has       | O(1) | O(n)          |
+| clear     | O(n) | O(n)          |
+| iteration | O(n) | O(n)          |
