@@ -126,14 +126,14 @@ The `asMap` function converts a plain object, an observable object or an object 
 
 # `asSet`
 
-The `asSet` function converts a plain array, an observable array or an array node into a Set-like view that can be used to interact with the array as if it were a Set. Note that since the backing store is an array some operations will be slower than with a real set, namely:
+The `asSet` function converts a plain array, an observable array or an array node into a Set-like view that can be used to interact with the array as if it were a Set. Note that since the backing store **for plain arrays** is an array some operations will be slower than with a real set, namely:
 
-| Operation | Set  | asSet (Array) |
-|-----------|------|---------------|
-| add       | O(1) | O(n)          |
-| delete    | O(1) | O(n)          |
-| has       | O(1) | O(n)          |
-| clear     | O(n) | O(n)          |
-| iteration | O(n) | O(n)          |
+| Operation | Set / asSet (observable array) | asSet (plain array) |
+|-----------|--------------------------------|---------------------|
+| add       | O(1)                           | O(n)                |
+| delete    | O(1)                           | O(n)                |
+| has       | O(1)                           | O(n)                |
+| clear     | O(n)                           | O(n)                |
+| iteration | O(n)                           | O(n)                |
 
 If speed is paramount and your values are strings consider using `asMap` with a record that saves true when the value exists and delete when it does not.
