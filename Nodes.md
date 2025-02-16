@@ -136,4 +136,4 @@ The `asSet` function converts a plain array, an observable array or an array nod
 | clear     | O(n) | O(n)          |
 | iteration | O(n) | O(n)          |
 
-If speed is paramount and your values are strings consider using `asMap` with a record that saves true when the value exists and delete when it doesn't.
+If speed is paramount and your values are strings consider using `asMap` with a record that saves true when the value exists and delete when it does not.
