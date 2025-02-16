@@ -126,7 +126,7 @@ The `asMap` function converts a plain object, an observable object or an object 
 
 # `asSet`
 
-The `asSet` function converts a plain array, an observable array or an array node into a Set-like view that can be used to interact with the array as if it were a Set. Note that since the backing store **for plain arrays** is an array some operations will be slower than with a real set, namely:
+The `asSet` function converts a plain array, an observable array or an array node into a Set-like view that can be used to interact with the array as if it were a Set. Note that since the backing store **for plain arrays** is an array some operations will be slower than with a real set or asSet with an observable array, namely:
 
 | Operation | Set / asSet (observable array) | asSet (plain array) |
 |-----------|--------------------------------|---------------------|
