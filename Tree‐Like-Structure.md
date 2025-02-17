@@ -172,8 +172,7 @@ The mode can be one of:
 ## `onChildAttachedTo`
 
 ```ts
-onChildAttachedTo(
-  params: {
+export function onChildAttachedTo<T extends object = object>(params: {
   target: () => object
   childNodeSelector: SelectNodeByProp | SelectNodeByTypeProp | SelectNodeFn | undefined
   onChildAttached: (child: T) => (() => void) | void
@@ -181,7 +180,7 @@ onChildAttachedTo(
     deep?: boolean
     fireForCurrentChildren?: boolean
   }
-}: (runDetachDisposers: boolean) => void
+}): (runDetachDisposers: boolean) => void
 ```
 
 Runs a callback every time a new object is attached to a given node.
