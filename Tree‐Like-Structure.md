@@ -187,12 +187,13 @@ Runs a callback every time a new object is attached to a given node.
 The callback can optionally return a disposer which will be run when the child is detached.
 
 `childNodeSelector` is a node selector to run the callback only for certain kind of children only.
-   The selection criteria can be:
-   - A tuple specifying a property name and its value.
-   - A string specifying the value of the $type property.
-   - A predicate function that tests if the given node should be selected.
-   - `undefined` to run the callback for all children.
-   Note that using a tuple or string selector is way faster than using a function selector or no selector at all.
+The selection criteria can be:
+- A tuple specifying a property name and its value.
+- A string specifying the value of the $type property.
+- A predicate function that tests if the given node should be selected.
+- `undefined` to run the callback for all children.
+ 
+Note that using a tuple or string selector is way faster than using a function selector or no selector at all.
 
 The optional `options` parameter accepts an object with the following options:
 
