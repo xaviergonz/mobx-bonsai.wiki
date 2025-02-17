@@ -41,7 +41,7 @@ When a non-primitive value is turned into a tree node it gains access to certain
 ## `getParentPath`
 
 ```ts
-getParentPath<T extends MobxNode>(value: MobxNode): ParentPath<T> | undefined
+getParentPath<T extends object>(value: object): ParentPath<T> | undefined
 ```
 
 Returns the parent of the target plus the path from the parent to the target, or `undefined` if it has no parent.
@@ -49,7 +49,7 @@ Returns the parent of the target plus the path from the parent to the target, or
 ## `getParent`
 
 ```ts
-getParent<T extends MobxNode>(value: MobxNode): T | undefined
+getParent<T extends object>(value: object): T | undefined
 ```
 
 Returns the parent object of the target object, or `undefined` if there's no parent.
@@ -57,7 +57,7 @@ Returns the parent object of the target object, or `undefined` if there's no par
 ## `getParentToChildPath`
 
 ```ts
-getParentToChildPath(fromParent: MobxNode, toChild: MobxNode): Path | undefined
+getParentToChildPath(fromParent: object, toChild: object): Path | undefined
 ```
 
 Gets the path to get from a parent to a given child.
@@ -66,7 +66,7 @@ Returns an empty array if the child is actually the given parent or `undefined` 
 ## `getRootPath`
 
 ```ts
-getRootPath<T extends MobxNode>(value: MobxNode): RootPath<T>
+getRootPath<T extends object>(value: object): RootPath<T>
 ```
 
 Returns the root of the target, the path from the root to get to the target and the list of objects from root (included) until target (included).
@@ -74,7 +74,7 @@ Returns the root of the target, the path from the root to get to the target and 
 ## `getRoot`
 
 ```ts
-getRoot<T extends MobxNode>(value: MobxNode): T
+getRoot<T extends object>(value: object): T
 ```
 
 Returns the root of the target object, or itself if the target is a root.
@@ -82,7 +82,7 @@ Returns the root of the target object, or itself if the target is a root.
 ## `isRoot`
 
 ```ts
-isRoot(value: MobxNode): boolean
+isRoot(value: object): boolean
 ```
 
 Returns `true` if a given object is a root object.
@@ -90,7 +90,7 @@ Returns `true` if a given object is a root object.
 ## `isChildOfParent`
 
 ```ts
-isChildOfParent(child: MobxNode, parent: MobxNode): boolean
+isChildOfParent(child: object, parent: object): boolean
 ```
 
 Returns `true` if the target is a "child" of the tree of the given "parent" object.
@@ -98,7 +98,7 @@ Returns `true` if the target is a "child" of the tree of the given "parent" obje
 ## `isParentOfChild`
 
 ```ts
-isParentOfChild(parent: MobxNode, child: MobxNode): boolean
+isParentOfChild(parent: object, child: object): boolean
 ```
 
 Returns `true` if the target is a "parent" that has in its tree the given "child" object.
@@ -106,7 +106,7 @@ Returns `true` if the target is a "parent" that has in its tree the given "child
 ## `resolvePath`
 
 ```ts
-resolvePath<T extends MobxNode>(pathRootObject: MobxNode, path: Path): { resolved: true; value: T } | { resolved: false }
+resolvePath<T extends object>(pathRootObject: object, path: Path): { resolved: true; value: T } | { resolved: false }
 ```
 
 Resolves a path from an object, returning an object with `{ resolved: true, value: T }` or `{ resolved: false }`.
@@ -114,7 +114,7 @@ Resolves a path from an object, returning an object with `{ resolved: true, valu
 ## `findParent`
 
 ```ts
-findParent<T extends MobxNode>(child: MobxNode, predicate: (parent: MobxNode) => boolean, maxDepth = 0): T | undefined
+findParent<T extends object>(child: object, predicate: (parent: object) => boolean, maxDepth = 0): T | undefined
 ```
 
 Iterates through all the parents (from the nearest until the root) until one of them matches the given predicate.
@@ -125,7 +125,7 @@ A max depth of 0 is infinite, but another one can be given.
 ## `findParentPath`
 
 ```ts
-findParentPath<T extends MobxNode>(child: MobxNode, predicate: (parent: MobxNode) => boolean, maxDepth = 0): FoundParentPath<T> | undefined
+findParentPath<T extends object>(child: object, predicate: (parent: object) => boolean, maxDepth = 0): FoundParentPath<T> | undefined
 ```
 
 Iterates through all the parents (from the nearest until the root) until one of them matches the given predicate.
@@ -136,7 +136,7 @@ A max depth of 0 is infinite, but another one can be given.
 ## `findChildren`
 
 ```ts
-findChildren<T extends MobxNode>(root: MobxNode, predicate: (node: MobxNode) => boolean, options?: { deep?: boolean }): ReadonlySet<T>
+findChildren<T extends object>(root: object, predicate: (node: object) => boolean, options?: { deep?: boolean }): ReadonlySet<T>
 ```
 
 Iterates through all children and collects them in a set if the given predicate matches.
@@ -146,7 +146,7 @@ Pass the options object with the `deep` option (defaults to `false`) set to `tru
 ## `getChildrenObjects`
 
 ```ts
-getChildrenObjects(node: MobxNode, options?: { deep?: boolean }): ReadonlySet<object>
+getChildrenObjects(node: object, options?: { deep?: boolean }): ReadonlySet<object>
 ```
 
 Returns a set with all the children objects (this is, excluding primitives) of an object.
@@ -156,7 +156,7 @@ Pass the options object with the `deep` option (defaults to `false`) set to `tru
 ## `walkTree`
 
 ```ts
-walkTree<T = void>(target: object, predicate: (node: MobxNode) => T | undefined, mode: WalkTreeMode): T | undefined
+walkTree<T = void>(target: object, predicate: (node: object) => T | undefined, mode: WalkTreeMode): T | undefined
 ```
 
 Walks a tree, running the predicate function for each node.
@@ -172,7 +172,16 @@ The mode can be one of:
 ## `onChildAttachedTo`
 
 ```ts
-onChildAttachedTo(target: () => MobxNode, fn: (child: MobxNode) => (() => void) | void, options?: { deep?: boolean, fireForCurrentChildren?: boolean }): (runDetachDisposers: boolean) => void
+onChildAttachedTo(
+  params: {
+  target: () => object
+  childNodeSelector: SelectNodeByProp | SelectNodeByTypeProp | SelectNodeFn | undefined
+  onChildAttached: (child: T) => (() => void) | void
+  options?: {
+    deep?: boolean
+    fireForCurrentChildren?: boolean
+  }
+}: (runDetachDisposers: boolean) => void
 ```
 
 Runs a callback every time a new object is attached to a given node.
