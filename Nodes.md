@@ -84,6 +84,8 @@ The `volatileProp` function provides a way to associate volatile state with node
   - **Unkeyed:**  
     When `undefined` is provided as the `getKey` parameter, each node gets its own independent volatile state, which means that the state will live only as long as the node instance lives. Use for transient state that is entirely node-specific.
 
+The signature is as follows:
+
 ```ts
 function volatileProp<TTarget extends object, TValue>(
   defaultValueGen: () => TValue,
