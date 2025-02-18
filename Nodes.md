@@ -76,35 +76,13 @@ Note: When a computed prop getter is used over a plain object/array it will just
 **Use `volatileProp` to associate volatile state to nodes.**
 The `volatileProp` function provides a way to associate volatile state with nodes. Volatile state is stored separately from the node's serializable data; it is only maintained while the node instance is alive and is not included in snapshots.
 
-## Overview
+**Volatile State:** This is state that “lives” on the node instance for its lifetime but is not persisted or captured by snapshots. It is ideal for representing transient or UI-specific information that should be reset between sessions.
 
-- **Volatile State:**  
-  This is state that “lives” on the node instance for its lifetime but is not persisted or captured by snapshots. It is ideal for representing transient or UI-specific information that should be reset between sessions.
-
-- **Keyed vs. Unkeyed Volatile Properties:**  
+**Keyed vs. Unkeyed Volatile Properties:**  
   - **Keyed:** (recommended whenever possible)
     When you provide a function that extracts a key from a node (for example an ID), nodes sharing the same key also share the same volatile state. This is useful when node instances are replaced or re-ordered, yet you wish to preserve some transient UI state across these changes. Note that if at some point **all** nodes that hold the same key are garbage collected then the volatile state will be gone as well.
   - **Unkeyed:**  
     When `undefined` is provided as the `getKey` parameter, each node gets its own independent volatile state, which means that the state will live only as long as the node instance lives. Use for transient state that is entirely node-specific.
-
-## Usage Example
-
-Below is an example that demonstrates how to define a node and use `volatileProp` to manage its volatile state:
-
-```ts
-import { volatileProp } from 'mobx-bonsai';
-
-const imageElement = node<ImageElement>({
-  // ... serializable information for the node
-});
-
-// For unkeyed volatile state: Each node maintains its own state.
-const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => false, undefined);
-```
-
-## API Details
-
-### Signature
 
 ```ts
 function volatileProp<TTarget extends object, TValue>(
@@ -121,6 +99,19 @@ function volatileProp<TTarget extends object, TValue>(
 
 - **getKey:**  
   A function that extracts or computes a unique key from the target node, or `undefined` if it should be unkeyed.
+
+Below is an example that demonstrates how to define a node and use `volatileProp` to manage its volatile state:
+
+```ts
+import { volatileProp } from 'mobx-bonsai';
+
+const imageElement = node<ImageElement>({
+  // ... serializable information for the node
+});
+
+// For unkeyed volatile state: Each node maintains its own state.
+const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => false, undefined);
+```
 
 # `clone`
 
