@@ -21,17 +21,65 @@ const todoAppState = node<TodoAppState>({ todoList: [] });
 ```
 
 Note that:
+
 - Nodes must be kept data-only. Interact with pure functions and actions rather than embedded methods.
 - A node that is already part of a tree cannot be reused in another tree or another section of the same tree. To move an object, first remove it from its current location or clone it using the `clone` function.
 
 **Nodes compose a tree.**
 Add child nodes to parent nodes to build your state tree. Any plain structure (object/array) that gets added to an existing node is automatically transformed into a node as well, and you can use MobX actions to set them:
+
 ```ts
 import { action } from 'mobx';
 
 const addTodo = action((todoAppState: TodoAppState, todo: Todo) => {
   todoAppState.push(todo)
 })
+```
+
+# Unique Nodes
+
+Mobx-Bonsai supports the concept of unique nodes. These are object nodes that have a same `$$type` (exported as `nodeType`) and `$$key` (exported as `nodeKey`) properties and that only allow one instance alive at any time.
+
+When the `node` function encounters a plain object with a `$$type` and `$$key`, it first checks if a node with the same type and key already exists. If it does, the existing node is reconciled with the new data, and the existing node is returned. This ensures that only one instance of a node with a given type and key exists at any time.
+
+This is useful for managing entities with unique identifiers, such as users, products, or documents. By using unique nodes, you can ensure that you always have a single source of truth for each entity, and that changes to one instance of the entity are automatically reflected in all other references to that entity.
+
+Not only that, but any computed and volatile properties attached to it are kept as long as the node is alive, even if new data is reconciled. Also, since the references are kept stable they are ideal to keep around safely for example in UI state.
+
+Here's an example of how to use unique nodes:
+
+```ts
+import { node, nodeType, nodeKey } from 'mobx-bonsai'
+import { runInAction } from 'mobx'
+
+interface User {
+  [nodeType]: 'User'
+  [nodeKey]: string
+  name: string
+}
+
+// Create a unique node for user with ID "u1"
+const user1 = node<User>({
+  [nodeType]: 'User',
+  [nodeKey]: 'u1',
+  name: 'Alice',
+})
+
+// Later, create or update a user with the same ID
+const user1Updated = node<User>({
+  [nodeType]: 'User',
+  [nodeKey]: 'u1',
+  name: 'Alice Cooper',
+})
+
+// They are the same instance
+// user1 === user1Updated is true
+
+// Changes to one are reflected in the other
+runInAction(() => {
+  user1.name = 'Alice Cooper Updated'
+})
+// user1Updated.name is "Alice Cooper Updated"
 ```
 
 # `computedProp`
@@ -78,18 +126,13 @@ The `volatileProp` function provides a way to associate volatile state with node
 
 **Volatile State:** This is state that “lives” on the node instance for its lifetime but is not persisted or captured by snapshots. It is ideal for representing transient or UI-specific information that should be reset between sessions.
 
-**Keyed vs. Unkeyed Volatile Properties:**  
-  - **Keyed:** (recommended whenever possible)
-    When you provide a function that extracts a key from a node (for example an ID), nodes sharing the same key also share the same volatile state. This is useful when node instances are replaced or re-ordered, yet you wish to preserve some transient UI state across these changes. Note that if at some point **all** nodes that hold the same key are garbage collected then the volatile state will be gone as well.
-  - **Unkeyed:**  
-    When `undefined` is provided as the `getKey` parameter, each node gets its own independent volatile state, which means that the state will live only as long as the node instance lives. Use for transient state that is entirely node-specific.
+Note that volatile state is specially useful when used over unique nodes, since you can be sure it won't be reset for example when the nodes get moved around by external agents (e.g bindings).
 
 The signature is as follows:
 
 ```ts
 function volatileProp<TTarget extends object, TValue>(
   defaultValueGen: () => TValue,
-  getKey: ((target: TTarget) => any) | undefined
 ): [
   getter: (target: TTarget) => TValue,
   setter: (target: TTarget, value: TValue) => void
@@ -98,9 +141,6 @@ function volatileProp<TTarget extends object, TValue>(
 
 - **defaultValueGen:**  
   A function that returns the default value for the volatile property.
-
-- **getKey:**  
-  A function that extracts or computes a unique key from the target node, or `undefined` if it should be unkeyed.
 
 Below is an example that demonstrates how to define a node and use `volatileProp` to manage its volatile state:
 
@@ -119,30 +159,29 @@ const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => fa
 
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
 
+Note that, when cloning, all node keys are replaced with new unique keys. You can customize the key generation by providing your own node key generator as the second argument to the clone function.
+
 # `onNodeInit`
 
-The `onNodeInit` function allows you to register initialization callbacks for nodes based on specific criteria. These callbacks are executed when a node is initialized – typically, during the creation of a node using the `node()` or when a child is assigned to an existing node. This gives you the opportunity to modify or enhance nodes as soon as they become part of the observable tree.
+The `onNodeInit` function registers an initialization callback for nodes based on their node type. The selector is now specified as a node type value. Note that only nodes with a defined node type (`$$type`) will trigger this callback; untyped nodes cannot be inited.
 
-Callbacks can be registered using:
+Callbacks are registered using a node type string, for example:
 
-- **Property and Value:** e.g., `["$type", "user"]`. Whenever the object has a property `"$type"` set to the value `"user"` the init callback will be executed.
-- **Shorthand string:** e.g., `"user"` (which is a shorthand for `["$type", "user"]`)
-- **Predicate Function:** a function that tests if a node should be selected for initialization. Note that this one is slower than the other two, since the other two internally use a map to select if a node should be initialized with the given callback or not.
+- `"user"` to match nodes with `$$type: "user"`.
 
 Below is an example of how to use `onNodeInit`:
 
-```typescript
+```ts
 import { node, onNodeInit } from 'mobx-bonsai'
 
-// Register an initialization callback for nodes with $type "todo"
-onNodeInit(["$type", "todo"], (todo: Todo) => {
-  // todo just got added a done property, let's migrate it
+onNodeInit("todo", (todo: Todo) => {
   if (!('done' in todo)) {
+    // an old version of the Todo that had no done property, let's add it
     todo.done = false
   }
 })
 
-const todo = node<OldTodo>({ $type: "todo", text: "Buy milk" })
+const todo = node<OldTodo>({ $$type: "todo", text: "Buy milk" })
 
 // todo will include a property done set to false
 ```
