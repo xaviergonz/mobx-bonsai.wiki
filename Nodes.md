@@ -159,6 +159,10 @@ const imageElement = node<ImageElement>({
 const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => false, undefined);
 ```
 
+# `resetVolatileProps`
+
+**Use `resetVolatileProps` to reset all volatile props of a node to its initial default value.**
+
 # `clone`
 
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
