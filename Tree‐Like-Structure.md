@@ -177,10 +177,8 @@ export function onChildAttachedTo<T extends object = object>(params: {
   target: () => object
   childNodeType: string | undefined
   onChildAttached: (child: T) => (() => void) | void
-  options?: {
-    deep?: boolean
-    fireForCurrentChildren?: boolean
-  }
+  deep?: boolean
+  fireForCurrentChildren?: boolean
 }): (runDetachDisposers: boolean) => void
 ```
 
