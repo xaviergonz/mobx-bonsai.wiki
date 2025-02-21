@@ -82,6 +82,10 @@ runInAction(() => {
 // user1Updated.name is "Alice Cooper Updated"
 ```
 
+## `getNodeByTypeAndKey`
+
+Retrieves the unique node that matches `{ [nodeType]: type, [nodeKey]: key }` (or, with variables resolved, `{ $$type: type, $$key: key }`).
+
 # `computedProp`
 
 **Use `computedProp` to use computed values associated with a node.**
