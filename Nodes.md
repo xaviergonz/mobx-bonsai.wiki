@@ -139,7 +139,8 @@ function volatileProp<TTarget extends object, TValue>(
   defaultValueGen: () => TValue,
 ): [
   getter: (target: TTarget) => TValue,
-  setter: (target: TTarget, value: TValue) => void
+  setter: (target: TTarget, value: TValue) => void,
+  reset: (target: TTarget) => void,
 ]
 ```
 
@@ -155,8 +156,7 @@ const imageElement = node<ImageElement>({
   // ... serializable information for the node
 });
 
-// For unkeyed volatile state: Each node maintains its own state.
-const [isSelected, setIsSelected] = volatileProp<ImageElement, boolean>(() => false, undefined);
+const [isSelected, setIsSelected, resetIsSelected] = volatileProp<ImageElement, boolean>(() => false);
 ```
 
 # `resetVolatileProps`
