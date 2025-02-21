@@ -177,7 +177,7 @@ onChildAttachedTo({
 })
 ```
 
-This pattern ensures that when an item is detached, any volatile state is reset:
+This pattern ensures volatile state is reset when an item is detached from the root store, and thus:
 
 - It prevents stale UI states from affecting reattached nodes.
 - It eliminates errors from lingering transient settings, ensuring a fresh state when nodes are reinserted.
