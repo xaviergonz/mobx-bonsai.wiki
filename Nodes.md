@@ -163,7 +163,7 @@ const [isSelected, setIsSelected, resetIsSelected] = volatileProp<ImageElement, 
 
 **Use `resetVolatileProps` to reset all volatile props of a node to its initial default value.**
 
-## resetVolatilePropsOnDetachFrom
+# resetVolatilePropsOnDetachFrom
 
 The function `resetVolatilePropsOnDetachFrom` attaches a cleanup handler to a root node so that when child nodes are removed (detached) from the tree, their volatile properties are automatically reset to their default values.
 
