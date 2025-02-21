@@ -163,6 +163,18 @@ const [isSelected, setIsSelected, resetIsSelected] = volatileProp<ImageElement, 
 
 **Use `resetVolatileProps` to reset all volatile props of a node to its initial default value.**
 
+## resetVolatilePropsOnDetachFrom
+
+The function `resetVolatilePropsOnDetachFrom` attaches a cleanup handler to a root node so that when child nodes are removed (detached) from the tree, their volatile properties are automatically reset to their default values.
+
+When building applications using observable trees, nodes often carry transient state (volatile properties) used to manage UI interactions or temporary settings. For example, consider a list where each item has an `isSelected` volatile property. If an item is removed from the list while selected, its transient state (i.e., `isSelected: true`) may persist. Later, if this item is reattached or restored (for example, through an undo operation), it might erroneously appear as selected. This could lead to inconsistencies in the user interface and unexpected behaviors.
+
+The `resetVolatilePropsOnDetachFrom` function ensures that when an item is detached, any volatile state is reset:
+
+- It prevents stale UI states from affecting reattached nodes.
+- It eliminates errors from lingering transient settings, ensuring a fresh state when nodes are reinserted.
+- It helps maintain expected behavior throughout the lifecycle of nodes in your tree, especially in dynamic lists or collections.
+
 # `clone`
 
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
