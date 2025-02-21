@@ -57,6 +57,14 @@ const firstTodoSnapshot = getSnapshot(todoAppState.todoList[0]);
 
 This produces an immutable copy of the todo item.
 
+## `applySnapshot`
+
+The function `applySnapshot` applies an immutable snapshot to a tree node. It reconciles the current state with the provided snapshot while enforcing:
+
+- For arrays, the target must be an array.
+- For objects, the target must be observable and its `nodeType` and `nodeKey` properties must match the snapshot.
+- Snapshots containing Maps or Sets are rejected.
+
 ## `onSnapshot`
 
 Since that is a very common pattern, `mobx-bonsai` offers an `onSnapshot` function that will call a listener with the new snapshot and the previous snapshot every time it changes.
