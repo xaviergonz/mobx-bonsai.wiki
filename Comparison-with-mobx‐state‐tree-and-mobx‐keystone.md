@@ -10,13 +10,13 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
 | Simplified instance / snapshot type usage | 🟢 + (2)        | 🔴                  | 🟢                 |
 | Model life-cycle support                  | 🟢 (3)          | 🟢                  | 🟢 +               |
 | Runtime type validation                   | 🔴 (4)          | 🟢 +                | 🟢                 |
-| No metadata inside snapshots (4)          | 🟢 +            | 🟢 +                | 🟢                 |
-| Map/Set support                           | 🟢 (5)          | 🟢                  | 🟢                 |
+| No metadata inside snapshots              | 🟢 + (5)        | 🟢 ++               | 🟢                 |
+| Map/Set support                           | 🟢 (6)          | 🟢                  | 🟢                 |
 | Patch generation                          | 🔴              | 🟢                  | 🟢                 |
 | Action serialization / replaying          | 🔴              | 🟢                  | 🟢                 |
 | Action middleware support                 | 🔴              | 🟢                  | 🟢 +               |
 | - Atomic/Transaction middleware           | 🔴              | 🟢                  | 🟢                 |
-| - Undo manager middleware                 | 🔴 (6)          | 🟢                  | 🟢                 |
+| - Undo manager middleware                 | 🔴 (7)          | 🟢                  | 🟢                 |
 | Flow action support                       | 🔴              | 🟢                  | 🟢                 |
 | References                                | 🔴              | 🟢                  | 🟢                 |
 | Frozen data                               | 🔴              | 🟢                  | 🟢                 |
@@ -27,7 +27,8 @@ should be fairly simple. There are some trade-offs though, as shown in the follo
    etc. It just uses Typescript to define your models.
 2. Simplified is an understatement, because these types of cast just don't even exist in `mobx-bonsai`.
 3. It is possible to attach an init event using `onNodeInit` (as long as nodes include a `$$type` property) and it is possible to detect when they attach/detach from a tree or a parent using `onChildAttachedTo`.
-4. `$$type` and `$$key` properties may be included if unique node / onInit support is needed, but it is optional. As for type-checking, a library like `zod` might be used to do the type validation and infer the Typescript type.
+4. A library like `zod` might be used to do the type validation and infer the Typescript type.
+5. `$$type` and `$$key` properties may be included if unique node / onInit support is needed, but it is optional.
 5. `asMap` and `asSet` wrappers are offered to be able to manipulate objects as if they were maps and arrays as if they were sets.
 6. The `Y.js` binding has an undo manager though, so if you use that binding that should be covered.
 
