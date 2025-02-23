@@ -62,6 +62,7 @@ const todoNode = tTodo({ done: true, text: "buy milk" })
 const todoSnapshot = tTodo.snapshot({ done: true, text: "buy milk" })
 ```
 
+`onInit` can be useful for example to run initializations such as migrations.
 To hook to their initialization phase:
 
 ```ts
@@ -229,31 +230,6 @@ This pattern ensures volatile state is reset when an item is detached from the r
 Use it to deeply clone a node before copying it into another part of the tree. If you are moving the node then consider removing it from the tree first before adding it back.
 
 Note that, when cloning, all node keys are replaced with new unique keys. You can customize the key generation by providing your own node key generator as the second argument to the clone function.
-
-# `onNodeInit`
-
-The `onNodeInit` function registers an initialization callback for nodes based on their node type. The selector is now specified as a node type value. Note that only nodes with a defined node type (`$$type`) will trigger this callback; untyped nodes cannot be inited.
-
-Callbacks are registered using a node type string, for example:
-
-- `"user"` to match nodes with `$$type: "user"`.
-
-Below is an example of how to use `onNodeInit`:
-
-```ts
-import { node, onNodeInit } from 'mobx-bonsai'
-
-onNodeInit("todo", (todo: Todo) => {
-  if (!('done' in todo)) {
-    // an old version of the Todo that had no done property, let's add it
-    todo.done = false
-  }
-})
-
-const todo = node<OldTodo>({ $$type: "todo", text: "Buy milk" })
-
-// todo will include a property done set to false
-```
 
 # `asMap`
 
