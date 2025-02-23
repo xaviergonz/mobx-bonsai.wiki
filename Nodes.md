@@ -36,11 +36,50 @@ const addTodo = action((todoAppState: TodoAppState, todo: Todo) => {
 })
 ```
 
-# Unique Nodes
+# Typed Nodes
 
-Mobx-Bonsai supports the concept of unique nodes. These are object nodes that have a same `$$type` (exported as `nodeType`) and `$$key` (exported as `nodeKey`) properties and that only allow one instance alive at any time.
+Mobx-Bonsai supports the concept of typed nodes. These are object nodes that have a same value for the `$$type` (exported as `nodeType`) property. Thanks to this property these nodes:
 
-When the `node` function encounters a plain object with a `$$type` and `$$key`, it first checks if a node with the same type and key already exists. If it does, the existing node is reconciled with the new data, and the existing node is returned. This ensures that only one instance of a node with a given type and key exists at any time.
+- Can use an `onInit` life-cycle hook
+- Can have a designated 'key' property to make them unique nodes (see the next section).
+
+To create a new node type and a node of that type:
+
+```ts
+import { nodeType, TNode } from 'mobx-bonsai';
+  
+type Todo = TNode<"todo", {
+  done: boolean
+  text: string
+}>
+
+const tTodo = nodeType<Todo>("todo"); // nodeKey AKA $$type is "todo"
+
+// same as node({ [nodeType]: "todo", done: true, text: "buy milk" })
+const todoNode = tTodo({ done: true, text: "buy milk" })
+
+// same as { [nodeType]: "todo", done: true, text: "buy milk" }
+const todoSnapshot = tTodo.snapshot({ done: true, text: "buy milk" })
+```
+
+To hook to their initialization phase:
+
+```ts
+tTodo.onInit(todo => {
+  // ...
+})
+```
+
+Other node type members are:
+
+- `typeId`: The type as passed to the `nodeType` initializer.
+- `key`: Key property configured for that type (see Unique Nodes below).
+
+## Unique Nodes
+
+Typed nodes can be extended into unique nodes. These are typed nodes that also have a designated 'key' property that serves as a unique identifier for that type and that only allow one instance with that ID alive at any time.
+
+When the `node` function encounters a plain object with a type and a key, it first checks if a node with the same type and key already exists. If it does, the existing node is reconciled with the new data, and the existing node is returned. This ensures that only one instance of a node with a given type and key exists at any time.
 
 This is useful for managing entities with unique identifiers, such as users, products, or documents. By using unique nodes, you can ensure that you always have a single source of truth for each entity, and that changes to one instance of the entity are automatically reflected in all other references to that entity.
 
@@ -49,26 +88,25 @@ Not only that, but any computed and volatile properties attached to it are kept 
 Here's an example of how to use unique nodes:
 
 ```ts
-import { node, nodeType, nodeKey } from 'mobx-bonsai'
+import { node, nodeType, nodeKey, TNode, nodeType } from 'mobx-bonsai'
 import { runInAction } from 'mobx'
 
-interface User {
-  [nodeType]: 'User'
-  [nodeKey]: string
+type User = TNode<'user', {
+  id: string
   name: string
-}
+}>
+
+const tUser = nodeType<User>('user').with({ key: 'id' })
 
 // Create a unique node for user with ID "u1"
-const user1 = node<User>({
-  [nodeType]: 'User',
-  [nodeKey]: 'u1',
+const user1 = tUser({
+  id: 'u1',
   name: 'Alice',
 })
 
 // Later, create or update a user with the same ID
-const user1Updated = node<User>({
-  [nodeType]: 'User',
-  [nodeKey]: 'u1',
+const user1Updated = tUser({
+  name: 'u1',
   name: 'Alice Cooper',
 })
 
@@ -82,9 +120,7 @@ runInAction(() => {
 // user1Updated.name is "Alice Cooper Updated"
 ```
 
-## `getNodeByTypeAndKey`
-
-Retrieves the unique node that matches `{ [nodeType]: type, [nodeKey]: key }` (or, with variables resolved, `{ $$type: type, $$key: key }`).
+You may also the node type methods `getKey` to extract they key of a node and `findByKey` to find a unique node of that type with that key.
 
 # `computedProp`
 
