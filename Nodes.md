@@ -91,6 +91,8 @@ This is useful for managing entities with unique identifiers, such as users, pro
 
 Not only that, but any computed and volatile properties attached to it are kept as long as the node is alive, even if new data is reconciled. Also, since the references are kept stable they are ideal to keep around safely for example in UI state.
 
+Note: If you use the typed creation methods (tName(...) / tName.snapshot(...)) and omit the key property then one will be auto generated for you.
+
 Here's an example of how to use unique nodes:
 
 ```ts
@@ -112,7 +114,7 @@ const user1 = tUser({
 
 // Later, create or update a user with the same ID
 const user1Updated = tUser({
-  name: 'u1',
+  id: 'u1',
   name: 'Alice Cooper',
 })
 
@@ -126,7 +128,10 @@ runInAction(() => {
 // user1Updated.name is "Alice Cooper Updated"
 ```
 
-You may also the node type methods `getKey` to extract they key of a node and `findByKey` to find a unique node of that type with that key.
+You may also use the following node type methods:
+
+- `getKey` to extract they key of a node.
+- `findByKey` to find a unique node of that type with that key.
 
 # `computedProp`
 
