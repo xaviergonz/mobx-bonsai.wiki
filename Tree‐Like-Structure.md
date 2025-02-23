@@ -173,9 +173,9 @@ The mode can be one of:
 ## `onChildAttachedTo`
 
 ```ts
-export function onChildAttachedTo<T extends object = object>(params: {
+export function onChildAttachedTo<T>(params: {
   target: () => object
-  childNodeType: string | undefined
+  childNodeType: NodeType | readonly NodeType[] | undefined
   onChildAttached: (child: T) => (() => void) | void
   deep?: boolean
   fireForCurrentChildren?: boolean
@@ -185,7 +185,7 @@ export function onChildAttachedTo<T extends object = object>(params: {
 Runs a callback every time a new object is attached to a given node.
 The callback can optionally return a disposer which will be run when the child is detached.
 
-`childNodeType` is a node type string indicating the type of children to track, or `undefined` to track all children.
+`childNodeType` is a node type indicating the type of children to track, an array to track multiple node types, or `undefined` to track all children.
 
 The optional `options` parameter accepts an object with the following options:
 
