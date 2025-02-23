@@ -75,7 +75,10 @@ Other node type members are:
 - `typeId`: The type as passed to the `nodeType` initializer.
 - `key`: Key property configured for that type (see Unique Nodes below).
 
-You may also use the function `getNodeTypeAndKey` to get the node type and key of a node, if any.
+You may also use the following related functions:
+
+- `getNodeTypeAndKey` to get the node type and key of a node, if any.
+- `findNodeTypeById` to find a node type by its type ID.
 
 ## Unique Nodes
 
